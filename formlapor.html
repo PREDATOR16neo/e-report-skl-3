@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form E-Report Profesional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/form.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-left">
+            <a href="#" class="logo">
+                <img src="assets/img/logo e report.png" alt="Logo E-Report">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Beranda</a>
+                <a href="cek.html">Cek Laporan</a>
+            </nav>
+        </div>
+        <div class="user-profile">
+            <img src="assets/img/Central cee landscap syna.jpg" alt="Foto Profil User" id="user-profile-img">
+        </div>
+    </header>
+
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Form E-Report</h1>
+            <p>Silakan isi detail laporan Anda di bawah ini.</p>
+        </div>
+
+        <form id="report-form">
+            <!-- Baris 1: Nama Pelapor dan Departemen -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="reporter-name">Nama Pelapor</label>
+                    <input type="text" id="reporter-name" name="reporter_name" class="form-control"
+                        placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="department">Departemen</label>
+                    <select id="department" name="department" class="form-select" required>
+                        <option value="" disabled selected>Pilih Departemen</option>
+                        <option value="it">Teknologi Informasi</option>
+                        <option value="hr">Sumber Daya Manusia</option>
+                        <option value="finance">Keuangan</option>
+                        <option value="marketing">Pemasaran</option>
+                        <option value="operations">Operasional</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Baris 2: Tanggal dan Prioritas -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="report-date">Tanggal Laporan</label>
+                    <input type="date" id="report-date" name="report_date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="priority">Tingkat Prioritas</label>
+                    <select id="priority" name="priority" class="form-select" required>
+                        <option value="low">Rendah</option>
+                        <option value="medium" selected>Sedang</option>
+                        <option value="high">Tinggi</option>
+                        <option value="critical">Kritis</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Baris 3: Judul Laporan -->
+            <div class="form-group">
+                <label for="report-title">Judul Laporan</label>
+                <select id="report-title" name="report_title" class="form-select" required>
+                    <option value="" disabled selected>Pilih Judul Laporan</option>
+                    <option value="kerusakan-hardware">Kerusakan Hardware</option>
+                    <option value="masalah-software">Masalah Software / Aplikasi</option>
+                    <option value="gangguan-jaringan">Gangguan Jaringan</option>
+                    <option value="permintaan-akses">Permintaan Akses Sistem</option>
+                    <option value="pembaruan-data">Permintaan Pembaruan Data</option>
+                    <option value="lainnya">Lainnya (Jelaskan di detail)</option>
+                </select>
+            </div>
+
+            <!-- Kolom Judul Lainnya (Muncul Kondisional) -->
+            <div class="form-group" id="other-title-group" style="display: none;">
+                <label for="other-title">Sebutkan Judul Laporan Anda</label>
+                <input type="text" id="other-title" name="other_title" class="form-control"
+                    placeholder="Masukkan judul spesifik di sini">
+            </div>
+
+
+            <!-- Baris 4: Jenis Laporan -->
+            <div class="form-group">
+                <label>Jenis Laporan</label>
+                <div class="radio-group">
+                    <input type="radio" id="incident" name="report_type" value="incident" class="radio-input" checked>
+                    <label for="incident" class="radio-label">Insiden</label>
+
+                    <input type="radio" id="complaint" name="report_type" value="complaint" class="radio-input">
+                    <label for="complaint" class="radio-label">Keluhan</label>
+
+                    <input type="radio" id="suggestion" name="report_type" value="suggestion" class="radio-input">
+                    <label for="suggestion" class="radio-label">Saran</label>
+
+                    <input type="radio" id="other" name="report_type" value="other" class="radio-input">
+                    <label for="other" class="radio-label">Lainnya</label>
+                </div>
+            </div>
+
+            <!-- Baris 5: Detail Laporan -->
+            <div class="form-group">
+                <label for="report-details">Detail Laporan</label>
+                <textarea id="report-details" name="report_details" class="form-textarea"
+                    placeholder="Jelaskan laporan Anda secara rinci di sini..." required></textarea>
+            </div>
+
+            <!-- Baris 6: Alur Laporan -->
+            <div class="form-group">
+                <label>Alur Laporan Anda</label>
+                <div class="report-flow">
+                    <div class="flow-step active">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Laporan Dibuat</div>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Verifikasi Tim</div>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Penanganan</div>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-text">Selesai</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Baris 7: Verifikasi -->
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="verification" name="verification" class="checkbox-input" required>
+                    <label for="verification" class="checkbox-label">Saya menyatakan bahwa informasi yang saya berikan
+                        adalah benar.</label>
+                </div>
+            </div>
+
+            <!-- Tombol Submit -->
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Kirim Laporan</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal untuk notifikasi sukses -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Laporan Berhasil Dikirim!</h2>
+            <p>Terima kasih. Silakan simpan nomor laporan Anda untuk pengecekan status di kemudian hari.</p>
+            <p class="report-number-label">Nomor Laporan Anda:</p>
+            <p id="report-number" class="report-number"></p>
+        </div>
+    </div>
+
+
+    <script src="js/lapor.js"></script>
+</body>
+
+</html>

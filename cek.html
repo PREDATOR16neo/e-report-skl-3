@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Status Laporan - E-Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/cek.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-left">
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo e report.png" alt="Logo E-Report">
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Beranda</a>
+                <a href="cek.html">Cek Laporan</a>
+                <a href="formlapor.html">Form lapor</a>
+            </nav>
+        </div>
+        <div class="user-profile">
+            <img src="assets/img/Central cee landscap syna.jpg" alt="Foto Profil User">
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Cek Status Laporan</h1>
+        <form id="check-form">
+            <input type="text" id="report-id-input" class="form-control" placeholder="Masukkan Nomor Laporan Anda..."
+                required>
+            <button type="submit" class="submit-btn">Cek Status</button>
+        </form>
+
+        <div id="result-container">
+            <h2>Detail Laporan</h2>
+            <div class="report-details">
+                <p><strong>Nomor Laporan:</strong> <span id="result-id"></span></p>
+                <p><strong>Nama Pelapor:</strong> <span id="result-name"></span></p>
+                <p><strong>Judul Laporan:</strong> <span id="result-title"></span></p>
+            </div>
+            <div class="report-flow">
+                <div class="flow-step" id="step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Laporan Dibuat</div>
+                </div>
+                <div class="flow-arrow" id="arrow-1">&rarr;</div>
+                <div class="flow-step" id="step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Verifikasi Tim</div>
+                </div>
+                <div class="flow-arrow" id="arrow-2">&rarr;</div>
+                <div class="flow-step" id="step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Penanganan</div>
+                </div>
+                <div class="flow-arrow" id="arrow-3">&rarr;</div>
+                <div class="flow-step" id="step-4">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Selesai</div>
+                </div>
+            </div>
+        </div>
+
+        <p id="error-message">Nomor laporan tidak ditemukan. Pastikan Anda memasukkan nomor yang benar.</p>
+    </div>
+
+    <script src="js/cek.js"></script>
+
+</body>
+
+</html>

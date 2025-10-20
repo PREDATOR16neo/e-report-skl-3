@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Report - Layanan Aspirasi dan Pengaduan Online</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- TEMA HITAM DAN HIJAU --- */
+
+        /* Menggunakan font Poppins untuk seluruh halaman */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        /* Hero Section Styling */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("https://media.istockphoto.com/id/500798563/id/foto/city-skyline-at-sunset-jakarta-indonesia.jpg?s=612x612&w=0&k=20&c=dICfiBlbElOeu0UceZMoFpBJ7xJF5bKyriTRZmGXHO4=");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            transition: background-color 0.3s ease-in-out;
+            background-color: transparent;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(18, 18, 18, 0.85) !important;
+            backdrop-filter: blur(5px);
+        }
+
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: #00ff7f;
+        }
+
+        .navbar-dark .navbar-nav .nav-link:hover {
+            color: #00ff7f;
+        }
+
+        /* Logo in navbar (top-left) */
+        .site-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: inline-block;
+        }
+
+        /* Tombol Kustom */
+        .btn-green {
+            background-color: #00ff7f;
+            border-color: #00ff7f;
+            color: #121212;
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-green:hover {
+            background-color: #ffffff;
+            border-color: #ffffff;
+            color: #121212;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-green {
+            border-color: #00ff7f;
+            color: #00ff7f;
+        }
+
+        .btn-outline-green:hover {
+            background-color: #00ff7f;
+            border-color: #00ff7f;
+            color: #121212;
+        }
+
+        /* Tracking Section Styling */
+        .tracking-section {
+            margin-top: -80px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .tracking-card {
+            background-color: #00ff7f;
+            /* Latar diubah jadi hijau */
+            border: 1px solid #00ff7f;
+            border-radius: 0.75rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            color: #121212;
+            /* Warna teks default di dalam kartu menjadi hitam */
+        }
+
+        /* Mengatur warna angka agar kontras dengan latar hijau */
+        .tracking-card h2 {
+            color: #121212 !important;
+        }
+
+        .tracking-card hr {
+            border-top: 1px solid rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .tracking-card .text-muted {
+            color: #333 !important;
+        }
+
+
+        /* Alur Pelaporan Section Styling */
+        .alur-icon {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #121212;
+            background-color: #00ff7f;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #00ff7f;
+            /* Latar diubah jadi hijau */
+            color: #121212;
+            /* Warna teks diubah jadi hitam */
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- 1. Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="assets/img/logo e report.png" alt="E-Report Logo" class="site-logo me-1" aria-hidden="true">
+                <span class="d-none d-sm-inline">E-REPORT</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#alur-pelaporan">Alur Pelaporan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-green" href="cek.html">Cek Laporan</a>
+                    </li>
+                    <li class="nav-item ms-lg-1 mt-2 mt-lg-0">
+                        <a class="btn btn-outline-green" href="formlapor.html">Buat Laporan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Layanan Aspirasi dan Pengaduan Online</h1>
+            <p class="lead my-4 col-lg-8 mx-auto">
+                Sampaikan laporan Anda langsung kepada instansi pemerintah berwenang untuk penanganan yang lebih cepat
+                dan transparan.
+            </p>
+            <a href="formlapor.html" class="btn btn-green btn-lg">
+                <i class="bi-megaphone-fill me-2"></i>LAPOR!
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. Tracking Section -->
+        <section class="tracking-section">
+            <div class="container">
+                <div class="tracking-card">
+                    <div class="row text-center">
+                        <div class="col-12 mb-4">
+                            <h2 class="fw-bold">Tracking Laporan</h2>
+                            <hr class="w-25 mx-auto">
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <h3 class="display-5 fw-bold text-primary">1.205</h3>
+                            <p class="text-muted fs-5">Jumlah Laporan Masuk</p>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <h3 class="display-5 fw-bold text-warning">115</h3>
+                            <p class="text-muted fs-5">Laporan Dalam Proses</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h3 class="display-5 fw-bold text-success">1.090</h3>
+                            <p class="text-muted fs-5">Laporan Selesai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Alur Pelaporan Section -->
+        <section id="alur-pelaporan" class="py-5 mt-5">
+            <div class="container text-center">
+                <h2 class="fw-bold">Alur Pelaporan</h2>
+                <p class="fw-bold mb-5">Ikuti 4 langkah mudah ini untuk membuat laporan.</p>
+                <div class="row g-4">
+                    <!-- Step 1 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="alur-icon bg-primary">
+                            <i class="bi-pencil-square"></i>
+                        </div>
+                        <h4 class="fw-bold">1. Tulis Laporan</h4>
+                        <p class="fw-bold">Tuliskan laporan Anda dengan jelas dan lengkap agar mudah untuk diproses.
+                        </p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="alur-icon bg-warning">
+                            <i class="bi-arrow-repeat"></i>
+                        </div>
+                        <h4 class="fw-bold">2. Proses Verifikasi</h4>
+                        <p class="fw-bold">Laporan Anda akan diverifikasi oleh petugas untuk ditindaklanjuti.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="alur-icon bg-info">
+                            <i class="bi-tools"></i>
+                        </div>
+                        <h4 class="fw-bold">3. Tindak Lanjut</h4>
+                        <p class="fw-bold">Instansi berwenang akan melakukan penanganan sesuai dengan laporan.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="alur-icon bg-success">
+                            <i class="bi-check2-circle"></i>
+                        </div>
+                        <h4 class="fw-bold">4. Laporan Selesai</h4>
+                        <p class="fw-bold">Anda akan mendapatkan notifikasi jika laporan telah selesai ditangani.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. Footer -->
+    <footer class="text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 E-Report. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <!-- Custom JS for Navbar Scroll Effect -->
+    <script>
+        const nav = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
